@@ -1,0 +1,46 @@
+# Godot generated files
+.godot/
+.import/
+.export/
+
+# Godot launcher local configuration
+.godotlauncher
+.vscode/
+
+# .NET generated files
+.mono/
+bin/
+obj/
+[Bb]uild/
+[Bb]uilds/
+data_*/
+mono_crash.*.json
+
+# Android generated project/build artifacts
+/android/build/
+/android/.gradle/
+
+# Exported applications and generated output
+/Output/
+*.apk
+*.aab
+
+# Native build directories
+Native/**/build/
+Native/**/build-*/
+Native/**/CMakeFiles/
+Native/**/CMakeCache.txt
+Native/**/cmake_install.cmake
+Native/**/Makefile
+Native/**/build.ninja
+
+# Native generated binaries and test executables
+Native/KinetiXFbx/validate_fbx
+*.o
+*.obj
+*.pdb
+
+# Temporary and backup files
+*.bak
+*.pre_integer_frames
+*~

@@ -1,0 +1,116 @@
+[gd_scene format=3 uid="uid://cw1rqahsws4gc"]
+
+[ext_resource type="Script" uid="uid://70bcxgnnublo" path="res://Scripts/Core/XrInit.cs" id="1_cm0pq"]
+[ext_resource type="Script" uid="uid://ctta385k1pgbm" path="res://Scripts/Core/Recording/RecordingManager.cs" id="2_r0du0"]
+[ext_resource type="Script" uid="uid://kc7jeplqid5g" path="res://Scripts/UI/XrControllerRay.cs" id="4_cm0pq"]
+[ext_resource type="Script" uid="uid://dybefvyohlh4" path="res://Scripts/UI/WristDisplay.cs" id="5_wrist"]
+[ext_resource type="Texture2D" uid="uid://cp1evtxdc0hum" path="res://assets/Icon.png" id="6_3dxm6"]
+[ext_resource type="PackedScene" path="res://Scenes/UI/RecordingPanel.tscn" id="6_recording_panel"]
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_c6i3y"]
+viewport_path = NodePath("XrPlayer/XROrigin3D/Left_Controller/WristDisplay/SubViewport")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_fos0i"]
+resource_local_to_scene = true
+transparency = 1
+shading_mode = 0
+albedo_texture = SubResource("ViewportTexture_c6i3y")
+
+[sub_resource type="QuadMesh" id="QuadMesh_cm0pq"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_Panel"]
+size = Vector3(0.4, 0.275, 0.005)
+
+[sub_resource type="Environment" id="Environment_lgr22"]
+background_mode = 1
+background_color = Color(0.42578125, 0.42578125, 0.42578125, 1)
+glow_enabled = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_qy2tl"]
+shading_mode = 0
+albedo_color = Color(0.18359375, 0.18359375, 0.18359375, 1)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_mowaq"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_lqnt3"]
+shading_mode = 0
+albedo_color = Color(0.8515625, 0.8515625, 0.8515625, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_lgr22"]
+transparency = 2
+alpha_scissor_threshold = 0.372
+alpha_antialiasing_mode = 0
+shading_mode = 0
+albedo_texture = ExtResource("6_3dxm6")
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_6ivru"]
+
+[node name="Main" type="Node3D" unique_id=676383132]
+
+[node name="XrPlayer" type="Node3D" parent="." unique_id=1972167443]
+script = ExtResource("1_cm0pq")
+
+[node name="XROrigin3D" type="XROrigin3D" parent="XrPlayer" unique_id=1212535945]
+current = true
+
+[node name="Left_Controller" type="XRController3D" parent="XrPlayer/XROrigin3D" unique_id=388136221]
+tracker = &"left_hand"
+
+[node name="WristDisplay" type="Node3D" parent="XrPlayer/XROrigin3D/Left_Controller" unique_id=2013486134]
+script = ExtResource("5_wrist")
+
+[node name="SubViewport" type="SubViewport" parent="XrPlayer/XROrigin3D/Left_Controller/WristDisplay" unique_id=76678518]
+transparent_bg = true
+size = Vector2i(1024, 704)
+render_target_update_mode = 4
+
+[node name="RecordingPanel" parent="XrPlayer/XROrigin3D/Left_Controller/WristDisplay/SubViewport" unique_id=1233301126 instance=ExtResource("6_recording_panel")]
+offset = Vector2(0, -0.12)
+transform = Transform2D(1, 0, 0, 1, 0, -0.12)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="XrPlayer/XROrigin3D/Left_Controller/WristDisplay" unique_id=1984408654]
+transform = Transform3D(0.4, 0, 0, 0, 0.275, 0, 0, 0, 0.4, 0.22632836, 0, 0)
+material_override = SubResource("StandardMaterial3D_fos0i")
+mesh = SubResource("QuadMesh_cm0pq")
+
+[node name="PanelHitArea" type="Area3D" parent="XrPlayer/XROrigin3D/Left_Controller/WristDisplay" unique_id=418577324]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.22632836, 0, 0)
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="XrPlayer/XROrigin3D/Left_Controller/WristDisplay/PanelHitArea" unique_id=2132180331]
+shape = SubResource("BoxShape3D_Panel")
+
+[node name="Right_Controller" type="XRController3D" parent="XrPlayer/XROrigin3D" unique_id=1178544043]
+tracker = &"right_hand"
+
+[node name="Camera" type="XRCamera3D" parent="XrPlayer/XROrigin3D" unique_id=1308705950]
+current = true
+
+[node name="XrControllerRay" type="Node3D" parent="XrPlayer" unique_id=1963438716]
+script = ExtResource("4_cm0pq")
+
+[node name="RecordingManager" type="Node" parent="XrPlayer" unique_id=171799792]
+script = ExtResource("2_r0du0")
+
+[node name="Environment" type="Node" parent="." unique_id=1920988927]
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="Environment" unique_id=1159833853]
+transform = Transform3D(-0.8660254, -0.43301278, 0.25, 0, 0.49999997, 0.86602545, -0.50000006, 0.75, -0.43301266, 0, 0, 0)
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="Environment" unique_id=1925347406]
+environment = SubResource("Environment_lgr22")
+
+[node name="Ground" type="MeshInstance3D" parent="Environment" unique_id=38306220]
+transform = Transform3D(15, 0, 0, 0, 0.01, 0, 0, 0, 15, 0, 0, 0)
+material_override = SubResource("StandardMaterial3D_qy2tl")
+mesh = SubResource("CylinderMesh_mowaq")
+
+[node name="Ground2" type="MeshInstance3D" parent="Environment" unique_id=456643126]
+transform = Transform3D(1, 0, 0, 0, 0.02, 0, 0, 0, 1, 0, 0, 0)
+material_override = SubResource("StandardMaterial3D_lqnt3")
+mesh = SubResource("CylinderMesh_mowaq")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Environment" unique_id=1324319677]
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, -0.0614508, 0.0357036, 0)
+material_override = SubResource("StandardMaterial3D_lgr22")
+mesh = SubResource("PlaneMesh_6ivru")

@@ -1,0 +1,135 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://Scripts/UI/RecordingPanel.cs" id="1_script"]
+
+[node name="RecordingPanel" type="CanvasLayer"]
+script = ExtResource("1_script")
+
+[node name="Root" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Panel" type="PanelContainer" parent="Root"]
+custom_minimum_size = Vector2(760, 0)
+layout_mode = 0
+offset_left = 40.0
+offset_top = 40.0
+offset_right = 800.0
+offset_bottom = 400.0
+
+[node name="MainLayout" type="VBoxContainer" parent="Root/Panel"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Title" type="Label" parent="Root/Panel/MainLayout"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 28
+text = "KinetiX"
+horizontal_alignment = 1
+
+[node name="Columns" type="HBoxContainer" parent="Root/Panel/MainLayout"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 16
+
+[node name="RecordingColumn" type="PanelContainer" parent="Root/Panel/MainLayout/Columns"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="RecordingLayout" type="VBoxContainer" parent="Root/Panel/MainLayout/Columns/RecordingColumn"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="RecordingTitle" type="Label" parent="Root/Panel/MainLayout/Columns/RecordingColumn/RecordingLayout"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "RECORDING"
+horizontal_alignment = 1
+
+[node name="StatusLabel" type="Label" parent="Root/Panel/MainLayout/Columns/RecordingColumn/RecordingLayout"]
+layout_mode = 2
+text = "READY"
+horizontal_alignment = 1
+
+[node name="TimerLabel" type="Label" parent="Root/Panel/MainLayout/Columns/RecordingColumn/RecordingLayout"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "00:00:00.000"
+horizontal_alignment = 1
+
+[node name="FrameLabel" type="Label" parent="Root/Panel/MainLayout/Columns/RecordingColumn/RecordingLayout"]
+layout_mode = 2
+text = "Frames: 0"
+horizontal_alignment = 1
+
+[node name="RecordButton" type="Button" parent="Root/Panel/MainLayout/Columns/RecordingColumn/RecordingLayout"]
+custom_minimum_size = Vector2(0, 55)
+layout_mode = 2
+text = "RECORD"
+
+[node name="StopButton" type="Button" parent="Root/Panel/MainLayout/Columns/RecordingColumn/RecordingLayout"]
+custom_minimum_size = Vector2(0, 55)
+layout_mode = 2
+disabled = true
+text = "STOP AND SAVE"
+
+[node name="SaveLabel" type="Label" parent="Root/Panel/MainLayout/Columns/RecordingColumn/RecordingLayout"]
+layout_mode = 2
+text = "No recording saved yet."
+autowrap_mode = 2
+
+[node name="TrackerColumn" type="PanelContainer" parent="Root/Panel/MainLayout/Columns"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="TrackerLayout" type="VBoxContainer" parent="Root/Panel/MainLayout/Columns/TrackerColumn"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="TrackerTitle" type="Label" parent="Root/Panel/MainLayout/Columns/TrackerColumn/TrackerLayout"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "TRACKERS"
+horizontal_alignment = 1
+
+[node name="SelectionLabel" type="Label" parent="Root/Panel/MainLayout/Columns/TrackerColumn/TrackerLayout"]
+layout_mode = 2
+horizontal_alignment = 1
+
+[node name="PresetRow" type="HBoxContainer" parent="Root/Panel/MainLayout/Columns/TrackerColumn/TrackerLayout"]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="UpperButton" type="Button" parent="Root/Panel/MainLayout/Columns/TrackerColumn/TrackerLayout/PresetRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+custom_minimum_size = Vector2(0, 42)
+text = "UPPER"
+
+[node name="HandsHeadButton" type="Button" parent="Root/Panel/MainLayout/Columns/TrackerColumn/TrackerLayout/PresetRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+custom_minimum_size = Vector2(0, 42)
+text = "HANDS + HEAD"
+
+[node name="FullButton" type="Button" parent="Root/Panel/MainLayout/Columns/TrackerColumn/TrackerLayout/PresetRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+custom_minimum_size = Vector2(0, 42)
+text = "FULL"
+
+[node name="TrackerScroll" type="ScrollContainer" parent="Root/Panel/MainLayout/Columns/TrackerColumn/TrackerLayout"]
+custom_minimum_size = Vector2(0, 220)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+horizontal_scroll_mode = 0
+
+[node name="TrackerList" type="VBoxContainer" parent="Root/Panel/MainLayout/Columns/TrackerColumn/TrackerLayout/TrackerScroll"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 4

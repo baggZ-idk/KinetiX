@@ -1,0 +1,29 @@
+
+# Project files
+proj/
+
+# Build output
+build/
+build-*/
+
+# Test output
+output/
+
+# Python cache files
+__pycache__/
+
+# Editor files
+.vscode/
+
+# Coverage files
+*.lcov
+*.gcov
+*.gcda
+*.gcno
+
+# FBX backup files
+
+*.bck/
+
+# Generic temporary files
+temp/

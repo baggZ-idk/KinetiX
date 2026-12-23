@@ -1,0 +1,33 @@
+; Engine configuration file.
+; It's best edited using the editor UI and not directly,
+; since the parameters that go here are not all obvious.
+;
+; Format:
+;   [section] ; section goes between []
+;   param=value ; assign values to parameters
+
+config_version=5
+
+[application]
+
+config/name="KinetiX"
+run/main_scene="uid://cw1rqahsws4gc"
+config/features=PackedStringArray("4.8", "C#")
+boot_splash/bg_color=Color(0, 0, 0, 1)
+boot_splash/image="uid://cp1evtxdc0hum"
+config/icon="uid://cp1evtxdc0hum"
+
+[dotnet]
+
+project/assembly_name="KinetiX"
+
+[rendering]
+
+renderer/rendering_method="mobile"
+textures/vram_compression/import_etc2_astc=true
+
+[xr]
+
+openxr/enabled=true
+shaders/enabled=true
+openxr/extensions/meta/body_tracking=true
